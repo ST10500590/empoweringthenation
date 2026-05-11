@@ -1,0 +1,124 @@
+import { Link } from "react-router";
+import { Baby, Clock, DollarSign, CheckCircle, ArrowRight } from "lucide-react";
+import { ImageWithFallback } from "../../components/figma/ImageWithFallback";
+
+export function ChildMinding() {
+  const content = [
+    "Birth to six-month-old baby needs",
+    "Seven-month to one-year-old needs",
+    "Toddler needs",
+    "Educational toys",
+  ];
+
+  return (
+    <div className="container mx-auto px-4 py-12">
+      <Link to="/six-week-courses" className="text-teal-700 hover:text-teal-800 mb-6 inline-flex items-center gap-2">
+        ← Back to 6-Week Courses
+      </Link>
+
+      <div className="grid lg:grid-cols-2 gap-12 items-start">
+        {/* Course Image */}
+        <div className="relative h-[400px] lg:h-[600px] rounded-2xl overflow-hidden shadow-2xl lg:sticky lg:top-24">
+          <ImageWithFallback
+            src="https://images.unsplash.com/photo-1584439334138-c7c2c9757020?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaGlsZGNhcmUlMjBjaGlsZCUyMG1pbmRpbmd8ZW58MXx8fHwxNzc2MjQ0NTQyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
+            alt="Child Minding and Childcare"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <div className="absolute bottom-6 left-6">
+            <div className="bg-teal-600 text-white px-4 py-2 rounded-lg inline-flex items-center gap-2">
+              <Baby className="size-5" />
+              <span className="font-semibold">6-Week Course</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Course Details */}
+        <div>
+          <h1 className="text-4xl md:text-5xl font-bold text-slate-800 mb-4">
+            Child Minding
+          </h1>
+          
+          <p className="text-xl text-slate-600 mb-6">
+            To provide basic child and baby care
+          </p>
+
+          {/* Course Info */}
+          <div className="flex flex-wrap gap-6 mb-8 pb-8 border-b border-slate-200">
+            <div className="flex items-center gap-3">
+              <div className="bg-teal-100 p-3 rounded-lg">
+                <Clock className="size-6 text-teal-700" />
+              </div>
+              <div>
+                <div className="text-sm text-slate-600">Duration</div>
+                <div className="font-semibold text-slate-800">6 Weeks</div>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="bg-teal-100 p-3 rounded-lg">
+                <DollarSign className="size-6 text-teal-700" />
+              </div>
+              <div>
+                <div className="text-sm text-slate-600">Price</div>
+                <div className="font-semibold text-slate-800 text-xl">R750</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Course Content */}
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-slate-800 mb-4">What You'll Learn</h2>
+            <div className="space-y-3">
+              {content.map((item, index) => (
+                <div key={index} className="flex items-start gap-3">
+                  <CheckCircle className="size-6 text-teal-600 flex-shrink-0 mt-0.5" />
+                  <span className="text-slate-700">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Benefits */}
+          <div className="bg-teal-50 rounded-xl p-6 mb-8">
+            <h2 className="text-xl font-bold text-slate-800 mb-3">Course Benefits</h2>
+            <ul className="space-y-2 text-slate-700">
+              <li className="flex items-start gap-2">
+                <span className="text-teal-600 font-bold">•</span>
+                <span>Gain professional childcare skills in high demand</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-teal-600 font-bold">•</span>
+                <span>Learn age-appropriate care for babies and toddlers</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-teal-600 font-bold">•</span>
+                <span>Increase your earning potential as a nanny or childminder</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-teal-600 font-bold">•</span>
+                <span>Quick 6-week training for immediate employment</span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Call to Action */}
+          <div className="flex flex-wrap gap-4">
+            <Link
+              to="/calculate-fees"
+              className="bg-teal-700 text-white px-8 py-4 rounded-lg font-semibold hover:bg-teal-800 transition-colors inline-flex items-center gap-2"
+            >
+              Enroll in This Course
+              <ArrowRight className="size-5" />
+            </Link>
+            <Link
+              to="/contact"
+              className="bg-slate-200 text-slate-800 px-8 py-4 rounded-lg font-semibold hover:bg-slate-300 transition-colors"
+            >
+              Contact Us
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
